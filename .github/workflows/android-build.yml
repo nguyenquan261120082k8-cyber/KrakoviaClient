@@ -19,6 +19,12 @@ jobs:
         with:
           lfs: true
 
+      - name: Verify Git LFS assets
+        run: |
+          git lfs version
+          git lfs ls-files
+          git lfs status
+
       - name: Build Android APK
         uses: game-ci/unity-builder@v4.8.2
         env:
